@@ -90,10 +90,14 @@ public static partial class Coach {
     guideMap=map;guideSlot=slot;guideActive=guideDone=false;guideRun=null;
     guideReady=Time.unscaledTime+1f;
    }
-   bool replay=(Input.GetKey(KeyCode.LeftShift)||Input.GetKey(KeyCode.RightShift))&&Input.GetKeyDown(binds[0]);
+   // Level select only. Leave modified Home combinations to the game.
+   bool replay=!guideActive&&Application.isFocused&&listening==null&&Time.frameCount>quietFrame&&
+    Input.GetKeyDown(KeyCode.Home)&&!Input.GetKey(KeyCode.LeftControl)&&!Input.GetKey(KeyCode.RightControl)&&
+    !Input.GetKey(KeyCode.LeftShift)&&!Input.GetKey(KeyCode.RightShift)&&
+    !Input.GetKey(KeyCode.LeftAlt)&&!Input.GetKey(KeyCode.RightAlt);
    if(guideDone){
     if(stranger!=null&&(map.rdInk==null||map.rdInk.isPlaying||!map.rdInk.dialogue_panelUI.gameObject.activeInHierarchy))DisconnectCaller();
-    if(!replay||stranger!=null)return false;
+    if(!replay)return false;
    }
    RDInk ink=map.rdInk;
    if(ink==null)return false;
@@ -120,6 +124,7 @@ public static partial class Coach {
    if(!replay&&Persistence.currentSlot.GetBool(GuideKey,false)){guideDone=true;return false;}
    guideDone=false;guidePage=0;lastLine=null;pageStart=Time.unscaledTime;
    oldInkType=ink.type;
+   if(stranger!=null)DisconnectCaller();
    ConnectCaller(ink);
    ink.SetType(RDInkType.Active);
    ink.RunFromText(GuideText(),RDInk.PanelSide.Bottom,RDInk.PortraitSide.Left,false);

@@ -35,7 +35,7 @@ Keep one copy of `BepInEx/plugins/BeatCoach/BeatCoach.dll`. If you previously in
 
 <img align="right" width="100" src="assets/stranger.gif" alt="The Stranger's animated pixel portrait">
 
-The Stranger calls the first time you enter level select on each save. Press Space to continue or Esc to skip. Replay the call with **Shift + F2** at level select. If you rebind the practice panel, use Shift plus the new key.
+The Stranger calls once per save the first time you enter story level select after installing the mod. This includes existing saves. Watching or skipping the call stops it from playing automatically again. Press Space to continue or Esc to skip. To replay the call on the story level select screen, wait for dialogue to finish, close any menus and press **Home** on its own. Rebinding the practice panel does not change this shortcut.
 
 To practice bars 8 through 11, press **F5** during bar 8 and **F6** during bar 11. Press **F7** to loop those four bars. Press it again to continue the song. Missed the start? Open the practice panel with **F2** to fine-tune the range.
 
@@ -45,6 +45,7 @@ Press when the dot meets the white **NOW** line. **TAP** means a short press, **
 
 | Key | Action |
 | --- | --- |
+| Home | Replay the tutorial at story level select (fixed key) |
 | F1 | Toggle Autoplay. Start the level and advance dialogue yourself |
 | F2 | Open or close the practice panel |
 | F3 | Restart from the beginning after using assistance |

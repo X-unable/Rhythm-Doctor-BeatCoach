@@ -8,10 +8,10 @@ using BepInEx;
 using HarmonyLib;
 using RDLevelEditor;
 
-[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.0.1.0")]
 
 namespace BeatCoachMod {
- [BepInPlugin(Id,"Beat Coach","1.0.0")]
+ [BepInPlugin(Id,"Beat Coach","1.0.1")]
  [BepInProcess("Rhythm Doctor.exe")]
  public sealed class Plugin : BaseUnityPlugin {
   const string Id="local.rhythmdoctor.beatcoach";
@@ -23,7 +23,7 @@ namespace BeatCoachMod {
     var plan=Hooks.Plan().ToArray();
     harmony=new Harmony(Id);
     foreach(var p in plan)p.Apply(harmony);
-    Logger.LogInfo("Beat Coach 1.0.0 loaded ("+plan.Length+" runtime patches).");
+    Logger.LogInfo("Beat Coach 1.0.1 loaded ("+plan.Length+" runtime patches).");
    }catch(Exception e){
     Logger.LogError(e);
     Unload();
