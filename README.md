@@ -21,6 +21,16 @@
 
 最终应当只有一份 `BepInEx/plugins/BeatCoach/BeatCoach.dll`。如果你用过直接修改游戏 DLL 的旧版，请先恢复原版 `Assembly-CSharp.dll`，移出旧的 `Rhythm Doctor_Data/Managed/Coach.dll`。
 
+### BepInEx 5
+
+[BepInEx](https://github.com/BepInEx/BepInEx) 是游戏启动时加载插件的框架。它会从 `BepInEx/plugins` 加载节拍助手，再由助手通过 HarmonyX 在运行时接入游戏。安装插件无需替换游戏原版 DLL。
+
+**使用完整版时，无需单独安装 BepInEx。** 如果想自己安装框架，再搭配纯插件包，请按以下步骤操作。
+
+1. 打开 [BepInEx 5.4.23.6 官方发布页](https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.6)，在 Assets 中选择 `BepInEx_win_x64_5.4.23.6.zip`。这是完整版使用的 Windows 64 位版本。
+2. 参照 [BepInEx 5 官方安装指南](https://docs.bepinex.dev/articles/user_guide/installation/index.html)，把压缩包里的全部内容解压到 `Rhythm Doctor.exe` 所在目录。启动一次游戏，再退出。
+3. 确认生成了 `BepInEx/config/BepInEx.cfg`，再按上表安装 **Plugin 纯插件包**。重新启动后，可在 `BepInEx/LogOutput.log` 中搜索 `Beat Coach` 确认插件是否加载。
+
 ## 练一段
 
 <img align="right" width="100" src="assets/stranger.gif" alt="神秘人的像素头像">

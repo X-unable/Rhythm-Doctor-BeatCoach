@@ -21,6 +21,16 @@ An unofficial practice mod for the Windows x64 Unity Mono build of Rhythm Doctor
 
 Keep one copy of `BepInEx/plugins/BeatCoach/BeatCoach.dll`. If you previously installed a build that patched the game files directly, restore the original `Assembly-CSharp.dll` and move the old `Rhythm Doctor_Data/Managed/Coach.dll` out of the game folder first.
 
+### BepInEx 5
+
+[BepInEx](https://github.com/BepInEx/BepInEx) is the plugin framework that loads Beat Coach from `BepInEx/plugins` when the game starts. Beat Coach then uses HarmonyX to patch the game at runtime, leaving the original game DLLs intact.
+
+**The full package already includes BepInEx.** If you prefer to install the framework yourself and use the plugin-only package, follow these steps.
+
+1. Open the [official BepInEx 5.4.23.6 release](https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.6) and download `BepInEx_win_x64_5.4.23.6.zip` under Assets. This is the Windows x64 build bundled with Beat Coach.
+2. Follow the [official BepInEx 5 installation guide](https://docs.bepinex.dev/articles/user_guide/installation/index.html). Extract the archive's contents next to `Rhythm Doctor.exe`, launch the game once, then exit.
+3. Check that `BepInEx/config/BepInEx.cfg` was created, then install the **Plugin** package as described above. Launch the game again and search `BepInEx/LogOutput.log` for `Beat Coach` to check whether the plugin loaded.
+
 ## Practice a passage
 
 <img align="right" width="100" src="assets/stranger.gif" alt="The Stranger's animated pixel portrait">
