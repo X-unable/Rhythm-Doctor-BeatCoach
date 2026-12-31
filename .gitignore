@@ -1,0 +1,10 @@
+/dist/
+/.cache/
+*.user
+*.dll
+*.exe
+*.zip
+*.log
+*.ini
+*.bak
+.vs/
